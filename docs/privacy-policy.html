@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隱私權政策 / Privacy Policy — 存息日曆</title>
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --card: #ffffff;
+      --text: #1c241e;
+      --muted: #526056;
+      --accent: #1b5e20;
+      --border: #dce3dd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111612;
+        --card: #1a211c;
+        --text: #e8eee9;
+        --muted: #a2b0a6;
+        --accent: #66bb6a;
+        --border: #2c382f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    h1 {
+      font-size: 1.85rem;
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-top: 20px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.03rem;
+      margin: 18px 0 6px;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: rgba(27, 94, 32, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 0.96rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="back" href="index.html">← 返回存息日曆首頁 / Back to Home</a>
+      <h1>隱私權政策 / Privacy Policy</h1>
+      <p class="meta">應用程式：存息日曆（TW ETF Dividend Calendar）｜Package ID：<code>com.twetf.dividend</code>｜最後更新：2026-12-26</p>
+    </header>
+
+    <section lang="zh-Hant">
+      <h2>繁體中文版</h2>
+      <div class="highlight">
+        <strong>重點摘要：</strong>「存息日曆」採純本機優先（Local-First）設計。您的券商設定、交易紀錄與領息紀錄<strong>僅儲存於您的手機本機資料庫（SQLite）</strong>，開發者不設立會員帳號、不上傳任何個人財務資料、不置入任何廣告 SDK。
+      </div>
+
+      <h3>1. 資料收集與使用方式</h3>
+      <ul>
+        <li><strong>不收集個人識別資料：</strong>本應用程式不需要註冊或登入帳號，不會收集您的姓名、電子郵件、電話號碼、通訊錄、位置資訊或證券帳號。</li>
+        <li><strong>本機儲存：</strong>您輸入的券商名稱、手續費折數、ETF 持股明細、交易紀錄與實領股利紀錄，皆僅儲存於您的裝置本機 SQLite（Room）資料庫中，開發者無法存取或檢視。</li>
+        <li><strong>無雲端同步：</strong>本應用程式未串接任何自有後端資料庫或雲端追蹤服務。若您使用「匯出／匯入 JSON 備份」功能，備份檔案將由您自行選擇保存位置與管理。</li>
+      </ul>
+
+      <h3>2. 廣告與第三方追蹤 SDK</h3>
+      <ul>
+        <li>本應用程式<strong>不含任何廣告 SDK</strong>（未使用 Google AdMob 或其他廣告聯盟），也不使用廣告識別碼（AAID）進行追蹤或個人化行銷。</li>
+        <li>本應用程式未內嵌任何第三方行為分析或跨站追蹤 SDK。</li>
+      </ul>
+
+      <h3>3. 網路連線用途</h3>
+      <p>本應用程式僅於以下兩種情況使用網路連線：</p>
+      <ul>
+        <li><strong>公開市場資料更新：</strong>下載由臺灣證券交易所（TWSE）與證券櫃檯買賣中心（TPEx）政府開放資料（OpenAPI）整理而成之靜態盤後收盤價與除權息公告 JSON 檔案（不包含任何使用者識別資訊）。</li>
+        <li><strong>應用程式內購驗證：</strong>透過 Google Play Billing 處理 Pro 買斷授權驗證與恢復購買。</li>
+      </ul>
+
+      <h3>4. 應用程式內購（Google Play Billing）</h3>
+      <p>本應用程式提供一次性買斷方案（Pro 永久解鎖，Product ID：<code>pro_lifetime_unlock</code>），所有付款流程、帳單資訊與交易紀錄皆由 <strong>Google Play 商店（Google Play Billing）</strong> 直接處理與保護。開發者不會取得、處理或儲存您的信用卡號碼或付款帳戶資料，僅會接收 Google Play 傳回之購買授權狀態。</p>
+      <p>您可參閱 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a> 了解 Google 如何處理您的付款資料。</p>
+
+      <h3>5. 資料保留與刪除</h3>
+      <ul>
+        <li>由於所有個人記帳資料僅存於裝置本機，您可隨時透過 Android 系統設定清除「存息日曆」應用程式資料，或直接解除安裝應用程式，即可永久刪除本機所有資料。</li>
+        <li>若您曾手動匯出 JSON 備份檔案，請自行於您的儲存裝置或雲端硬碟中刪除。</li>
+      </ul>
+
+      <h3>6. 兒童隱私權</h3>
+      <p>本應用程式主要提供投資記帳與試算工具，不針對未滿 13 歲之兒童設計，亦不會蓄意收集兒童之個人資訊。</p>
+
+      <h3>7. 政策修訂與聯絡方式</h3>
+      <p>若本隱私權政策有任何更新，將於本頁面公告並更新「最後更新」日期。如有任何隱私權相關問題，請透過以下電子郵件聯繫開發者：</p>
+      <p>聯絡信箱：<strong><a href="mailto:sin0805@gmail.com">sin0805@gmail.com</a></strong></p>
+    </section>
+
+    <section lang="en">
+      <h2>English Version</h2>
+      <div class="highlight">
+        <strong>Summary:</strong> TW ETF Dividend Calendar ("存息日曆") is a local-first app. All broker profiles, trade histories, and dividend records are stored <strong>exclusively in your device's local SQLite database</strong>. We do not require accounts, do not collect personal or financial data, and do not include any advertising SDKs.
+      </div>
+
+      <h3>1. Data Collection &amp; Storage</h3>
+      <ul>
+        <li><strong>No Personal Data Collected:</strong> The app requires no registration or sign-in and does not collect your name, email address, phone number, contacts, location, or brokerage account credentials.</li>
+        <li><strong>Local-Only Storage:</strong> Broker labels, fee discounts, ETF transactions, and dividend payout records are stored solely on your device in a local SQLite (Room) database. The developer has no access to this data.</li>
+        <li><strong>Optional Manual Backup:</strong> If you use the JSON export/import feature, the backup file is saved wherever you choose and remains entirely under your control.</li>
+      </ul>
+
+      <h3>2. Advertising &amp; Analytics</h3>
+      <ul>
+        <li>The app contains <strong>no advertising SDKs</strong> (no AdMob or ad networks) and does not access your Advertising ID for tracking or targeted ads.</li>
+        <li>The app contains no third-party behavioral tracking SDKs.</li>
+      </ul>
+
+      <h3>3. Network Usage</h3>
+      <p>Internet access is used solely for:</p>
+      <ul>
+        <li>Fetching public, non-personalized post-market JSON files derived from TWSE and TPEx Open Government Data APIs (closing prices and ex-dividend announcements).</li>
+        <li>Communicating with <strong>Google Play Billing</strong> to verify and restore your one-time Pro purchase.</li>
+      </ul>
+
+      <h3>4. In-App Purchases (Google Play Billing)</h3>
+      <p>An optional one-time purchase (<code>pro_lifetime_unlock</code>) is processed entirely by <strong>Google Play Billing</strong>. We never receive or store your payment method or billing details—only the purchase entitlement token/status returned by Google Play. For more information, review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
+
+      <h3>5. Data Deletion</h3>
+      <p>Because all user records stay locally on your device, you can permanently delete your data at any time by clearing app storage in Android Settings or uninstalling the app. Any JSON backup files you manually exported must be deleted from their chosen storage location.</p>
+
+      <h3>6. Children's Privacy</h3>
+      <p>This app is a personal finance tracking utility and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+      <h3>7. Changes &amp; Contact</h3>
+      <p>Updates to this policy will be posted on this page with an updated revision date. If you have questions about this Privacy Policy, please contact:</p>
+      <p>Email: <strong><a href="mailto:sin0805@gmail.com">sin0805@gmail.com</a></strong></p>
+    </section>
+
+    <footer>
+      © 2026 存息日曆（TW ETF Dividend Calendar）｜<a href="index.html">產品介紹與資料來源聲明</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+name: Update TW ETF Data
+
+on:
+  schedule:
+    # Mon-Fri 15:30 and 18:30 Asia/Taipei (UTC+8) = 07:30 and 10:30 UTC
+    - cron: '30 7 * * 1-5'
+    - cron: '30 10 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      include_all_stocks:
+        description: 'Include all TWSE/TPEx stocks instead of only ETFs (00*)'
+        required: false
+        default: false
+        type: boolean
+      force_version:
+        description: 'Force bumping meta.json version even if data is unchanged'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-etf-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run pipeline unit tests
+        run: python -m unittest discover -s data-pipeline
+
+      - name: Fetch TWSE and TPEx OpenAPI data
+        env:
+          INCLUDE_ALL_STOCKS: ${{ inputs.include_all_stocks }}
+          FORCE_VERSION: ${{ inputs.force_version }}
+        run: |
+          ARGS="--output-dir docs/data --allow-partial"
+          if [ "$INCLUDE_ALL_STOCKS" = "true" ]; then
+            ARGS="$ARGS --include-all-stocks"
+          fi
+          if [ "$FORCE_VERSION" = "true" ]; then
+            ARGS="$ARGS --force-version"
+          fi
+          python data-pipeline/fetch_etf_data.py $ARGS
+
+      - name: Commit and push updated JSON files
+        run: |
+          if [ -z "$(git status --porcelain docs/data)" ]; then
+            echo "No changes in docs/data; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/meta.json docs/data/etf_prices.json docs/data/etf_dividends.json
+          git commit -m "chore(data): update TW ETF prices and dividends ($(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M %Z'))"
+          git push

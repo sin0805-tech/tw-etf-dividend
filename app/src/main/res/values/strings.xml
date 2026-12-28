@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">存息日曆</string>
+    <string name="app_subtitle">台股ETF配息月曆與跨券商含息均價</string>
+
+    <string name="widget_dividend_label">領息小卡</string>
+    <string name="widget_dividend_description">顯示本月預估領息金額與下一檔除息 ETF 倒數</string>
+
+    <string name="widget_portfolio_label">資產含息摘要</string>
+    <string name="widget_portfolio_description">顯示總市值、含息總報酬率與更新日期</string>
+
+    <string name="data_source_title">資料來源聲明</string>
+    <string name="data_source_body">本應用程式之盤後收盤行情與除權息公告資料，取自「臺灣證券交易所（TWSE）」與「證券櫃檯買賣中心（TPEx）」所提供之政府開放資料（OpenAPI）。\n本開放資料依「政府資料開放授權條款－第 1 版（Open Government Data License, version 1.0）」進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。授權條款網址：https://data.gov.tw/license\n本應用程式為獨立開發之個人記帳與試算工具，與臺灣證券交易所及證券櫃檯買賣中心無任何隸屬、合作或背書關係。</string>
+
+    <string name="disclaimer_title">投資免責聲明</string>
+    <string name="disclaimer_body">本應用程式僅提供盤後公開資料整理、個人記帳及試算參考，不提供盤中即時報價，亦不構成任何形式之投資建議或買賣邀約。實際配息金額、除息日、入帳日及交易成本請以各投信公司、證券商及公開資訊觀測站之正式公告為準，使用者應自行評估投資風險。</string>
+</resources>

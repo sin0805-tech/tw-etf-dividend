@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>存息日曆 — 台股 ETF 配息月曆與跨券商含息均價</title>
+  <meta name="description" content="免登入、零廣告的台股 ETF 存股工具！整合跨券商持股、自動計算含息均價與每月預估領息，附桌面 Widget 小工具。">
+  <style>
+    :root {
+      --bg: #f5f8f5;
+      --card: #ffffff;
+      --text: #1b241d;
+      --muted: #526155;
+      --accent: #1b5e20;
+      --accent-soft: #e8f3e9;
+      --border: #d9e2da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101511;
+        --card: #19211b;
+        --text: #e7eee8;
+        --muted: #a1b0a4;
+        --accent: #66bb6a;
+        --accent-soft: #1f3322;
+        --border: #2b382d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 12px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0b160d; }
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      margin: 0 0 8px;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-top: 20px;
+    }
+    .section h2 {
+      font-size: 1.2rem;
+      margin: 0 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--accent); }
+    .notice {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .notice strong { color: var(--text); }
+    a { color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">純本機 SQLite · 免登入 · 零廣告</div>
+      <h1>存息日曆<br>台股 ETF 配息月曆與跨券商含息均價</h1>
+      <p class="subtitle">
+        專為台灣存股族設計的輕量 Android 工具。跨券商合併統計持股與交易明細，自動計算含息均價、本月預估領息與桌面 Widget 倒數，一眼掌握你的被動現金流。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="privacy-policy.html">隱私權政策 / Privacy Policy</a>
+        <a class="btn btn-outline" href="#data-license">資料來源與授權聲明</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>跨券商持股與快速記帳</h2>
+        <p>支援自訂券商名稱、顏色標籤、手續費折數與低消，可切換「合併所有券商」或「單一券商」檢視。</p>
+      </div>
+      <div class="card">
+        <h2>含息均價與總報酬試算</h2>
+        <p>採移動加權平均成本法，扣除歷史累積實領現金股利，即時計算含息均價、零成本進度與含息 ROI%。</p>
+      </div>
+      <div class="card">
+        <h2>配息月曆與入帳微調</h2>
+        <p>自動依除息日前持有股數試算預估現金股利，支援標記已入帳並微調跨行匯費（NT$10）或實領淨額。</p>
+      </div>
+      <div class="card">
+        <h2>Android 桌面小工具</h2>
+        <p>提供「領息摘要小卡」與「資產含息摘要」兩款 Widget，免開啟 App 即可快速查看本月預估領息與下一檔除息日。</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>版本比較（無訂閱陷阱）</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>功能項目</th>
+            <th>免費版（永久免費・無廣告）</th>
+            <th>Pro 永久買斷（NT$190 一次性）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ETF 檔數上限</td>
+            <td>最多 3 檔</td>
+            <td>無上限</td>
+          </tr>
+          <tr>
+            <td>券商帳戶上限</td>
+            <td>1 個</td>
+            <td>無上限</td>
+          </tr>
+          <tr>
+            <td>配息日曆與現金流圖表</td>
+            <td>當月配息預估</td>
+            <td>完整年度月曆與每月現金流長條圖</td>
+          </tr>
+          <tr>
+            <td>桌面 Widget 小工具</td>
+            <td>基礎領息小卡</td>
+            <td>進階主題（深色／透明／精簡）</td>
+          </tr>
+          <tr>
+            <td>本地 JSON 備份還原</td>
+            <td>—</td>
+            <td>完整支援匯出／匯入</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section notice" id="data-license">
+      <h2>資料來源顯名聲明與投資免責聲明</h2>
+      <p>
+        <strong>【資料來源聲明】</strong><br>
+        本應用程式之盤後收盤行情與除權息公告資料，取自「臺灣證券交易所（TWSE）」與「證券櫃檯買賣中心（TPEx）」所提供之政府開放資料（OpenAPI）。本開放資料依「<a href="https://data.gov.tw/license" target="_blank" rel="noopener noreferrer">政府資料開放授權條款－第 1 版（Open Government Data License, version 1.0）</a>」進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+        本應用程式為獨立開發之個人記帳與試算工具，與臺灣證券交易所及證券櫃檯買賣中心無任何隸屬、合作或背書關係。
+      </p>
+      <p>
+        <strong>【投資免責聲明】</strong><br>
+        本應用程式僅提供盤後公開資料整理、個人記帳及試算參考，<strong>不提供盤中即時報價，亦不構成任何形式之投資建議或買賣邀約</strong>。實際配息金額、除息日、入帳日及交易成本請以各投信公司、證券商及公開資訊觀測站之正式公告為準，使用者應自行評估投資風險。
+      </p>
+      <p>
+        靜態公開資料目錄索引：<a href="data/meta.json">data/meta.json</a>（啟用 GitHub Actions 排程更新後生效）
+      </p>
+    </section>
+
+    <footer>
+      © 2026 存息日曆（TW ETF Dividend Calendar）｜Package ID: <code>com.twetf.dividend</code>｜<a href="privacy-policy.html">隱私權政策</a>
+    </footer>
+  </div>
+</body>
+</html>
