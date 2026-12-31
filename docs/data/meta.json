@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-30T16:29:05+08:00",
+  "version": "2026-12-31T16:29:16+08:00",
   "prices_date": "2026-12-30",
-  "prices_count": 373,
-  "dividends_count": 11,
-  "prices_sha256": "9766e2c0adef2afefc865473ffc64d7249bf02854b1a90fd5e18d570629ee384",
-  "dividends_sha256": "b2e57bb6c0e9e56ebbc0b20cbcde035ff505640ceb1c31d005dae6341e897ba6"
+  "prices_count": 372,
+  "dividends_count": 19,
+  "prices_sha256": "6df1d41632ad744058e22f53b0a4a176f4a809af62305e13b498534eed5dd045",
+  "dividends_sha256": "4af2395f140155f5b95faf4bb262c075311106425f611c9ed56ab7d666075dff"
 }
